@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>2026 런치 리더 밍글링 · 12/30</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f6f4ef; --fg:#1b1a18; --muted:#6b675f; --card:#ffffff; --line:#e4dfd6; --line2:#cfc8bb;
+  --acc:#ED6D20; --acc2:#ff8a3d; --accbg:#fff1e8; --ok:#1f8a4c; --okbg:#e7f6ec; --warn:#b26b00; --warnbg:#fff4df; --bad:#c0392b; --badbg:#fdecea;
+  --blue:#2457a8; --bluebg:#e9f0fb; --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -16px rgba(0,0,0,.25);
+  --r:14px; --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f0f10; --fg:#f1efe9; --muted:#9b978e; --card:#191919; --line:#2b2a27; --line2:#3b3935;
+  --accbg:#3a2415; --ok:#5fcf8b; --okbg:#143422; --warn:#f0b35a; --warnbg:#3a2a10; --bad:#ff7b6b; --badbg:#3d1a16;
+  --blue:#8fb4ff; --bluebg:#172743; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
+}}
+:root[data-theme="dark"]{
+  --bg:#0f0f10; --fg:#f1efe9; --muted:#9b978e; --card:#191919; --line:#2b2a27; --line2:#3b3935;
+  --accbg:#3a2415; --ok:#5fcf8b; --okbg:#143422; --warn:#f0b35a; --warnbg:#3a2a10; --bad:#ff7b6b; --badbg:#3d1a16;
+  --blue:#8fb4ff; --bluebg:#172743; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.tbar{max-width:1080px;margin:0 auto;padding:4px 16px 7px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);white-space:nowrap;position:relative}
+.tbar[hidden]{display:none}
+.tbar .tdot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+.tbar .tt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tbar .tl{flex:none;font-variant-numeric:tabular-nums}
+.tbar b{color:var(--fg);font-weight:700}
+.tbar .bar{position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--line)}
+.tbar .bar i{display:block;height:100%;background:var(--acc);opacity:.6}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;color:var(--fg)}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{padding:6px 10px;border-radius:8px;color:var(--muted);font-size:14px}
+.top nav a.on,.top nav a:hover{color:var(--fg);background:var(--card);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px}
+.card.tight{padding:14px 16px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:28px;line-height:1.2;margin:4px 0 8px;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:15px;margin:14px 0 6px;color:var(--muted)}
+p{margin:6px 0}
+.muted{color:var(--muted)} .small{font-size:13px} .xs{font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.grid{display:grid;gap:12px}
+.grid.c2{grid-template-columns:1fr 1fr}
+@media (max-width:720px){.grid.c2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--acc);text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc2)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.lg{padding:12px 20px;font-size:17px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.pill.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.who-ok{color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.note{background:var(--accbg);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
+.note.blue{background:var(--bluebg);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+.note.warn{background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+label.f .req{color:var(--bad);margin-left:3px}
+label.f .hint{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+input[type=text],input[type=password],select,textarea{width:100%;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;background:var(--bg)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px;border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+tr.dim td{color:var(--muted)}
+.sch td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);width:136px}
+.topic{border-left:4px solid var(--acc);padding-left:14px}
+.topic .no{font-size:30px;font-weight:900;color:var(--acc);line-height:1;min-width:30px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:7px 14px;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--acc);color:#fff}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:6px}
+.cards.one{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+@media (max-width:480px){.cards,.cards.one{grid-template-columns:1fr}}
+.acard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.acard .nm{font-weight:800;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acard.empty{opacity:.55}
+.ans{white-space:pre-wrap;font-size:15px}
+.big .ans{font-size:18px;line-height:1.6}
+.countdown{font-size:44px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0}
+.foot{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;box-shadow:var(--shadow);opacity:0;transition:opacity .2s;max-width:90vw}
+.toast.show{opacity:1}
+.badge-demo{position:fixed;right:12px;bottom:12px;background:var(--warnbg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;z-index:40}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+details[open] summary{margin-bottom:6px}
+.hero{padding:26px 22px}
+.hero h1{font-size:32px}
+ol.flow{padding-left:20px;margin:6px 0}
+ol.flow li{margin:4px 0}
+@media (max-width:600px){.tbar .tt .muted{display:none}.hero h1{font-size:26px}h1{font-size:24px}.countdown{font-size:34px}.top nav a{padding:5px 7px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#/"><span class="dot"></span><span>2026 런치 리더 밍글링</span></a>
+  <nav id="nav"></nav>
+</div><div class="tbar" id="tbar" hidden></div></header>
+<main class="wrap" id="app"></main>
+<footer class="foot"><span>EGOIDSM · HR</span><a href="#/admin">HR 관리</a><a href="#" id="themeBtn">테마</a></footer>
+<div class="toast" id="toast"></div>
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+ * 런치 리더 밍글링(2026-12-30) 2판 — 아쉬웠던 결정 · 내년 · 자유 주제. 한 파일.
+ * 배포 시 build.py 가 API_URL 에 Apps Script 웹 앱 URL 을 넣고 데모 코드를 뺀다.
+ * API_URL 이 비어 있거나 주소에 ?demo=1 이 있으면 데모 모드(브라우저 localStorage).
+ * 비밀번호(ADMIN_KEY)는 code.gs 에만 있다. 회사 숫자도 이 파일에 없다.
+ * ═══════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbxTtLJttvifGBPp-2ydMoFTbWzk4NqsAzT7D6ntX4dnJP3uNEtGJKNqmqAS_Qd-WcXTQA/exec',
+  TIMEOUT_MS: 20000,
+};
+const DEMO = false;
+const DEMO_HOOKS = {};   // 미리보기 전용 훅(데모 블록이 채움). 배포판에서는 빈 객체
+
+/* ───────────── 고정 내용 ───────────── */
+const LEADERS = ['김지훈', '지수민', '최건호', '박정균', '유혜지', '김동현'];
+const DDAY = '12/30 (수)';
+const RELEASE_TEXT = '12/30 (수) 10:30';   // 함께 보기가 열리는 때(실제 판정은 서버 code.gs 의 release_at)
+
+const TOPICS = [
+  { no: '0', title: '한 해 동안 잘 된 것', sub: '아이스브레이킹으로 근황과 함께 가볍게 나눕니다.', desc: '', warm: true,
+    f: [
+      { id: 't0', l: '한 해 동안 잘 된 것 하나', req: true, ph: '예) 올해 ___가 잘 됐다. / 팀이 ___를 해낸 게 가장 뿌듯했다.' },
+    ] },
+  { no: '1', title: '한 해 동안 아쉬웠던 결정들', sub: '우리 팀과 전사 관점에서 아쉬웠던 결정들을 선정하고, 그 때의 상황과 왜 아쉬움을 느꼈는지 솔직하게 공유합니다.', desc: '',
+    f: [
+      { id: 't1_team', l: '우리 팀의 결정', req: true, ph: '예) ○월에 ___를 하기로(안 하기로) 했는데, 그때는 ___ 때문이었고, 지금 보니 ___' },
+      { id: 't1_company', l: '전사의 결정', req: true, hint: '우리 팀에 영향을 준 전사 결정. 요청·제안으로 적어도 됩니다.', ph: '예) ___ 결정이 우리 팀에는 ___로 작용했다. 지금 보니 ___' },
+    ] },
+  { no: '2', title: '내년에는 같은 실수를 반복하지 않도록 ______ 하겠다', sub: '아쉬웠던 결정에 이어서, 우리 팀을 바꿀 방법과 회사에 제안하고 싶은 점을 공유합니다.', desc: '',
+    f: [
+      { id: 't2', l: '내년에는 ______ 하겠다', req: true, ph: '예) 같은 실수를 반복하지 않도록, 내년에는 ______ 하겠다. 전사에는 ______를 제안한다.' },
+    ] },
+  { no: '3', title: '다른 리더들과 나누고 싶은 자유 주제', sub: '고민, 질문, 요청 등 자유로운 주제로 이야기를 나눕니다.', desc: '',
+    f: [
+      { id: 't3', l: '나누고 싶은 주제', req: true, ph: '예) ___ 때문에 고민인데 다른 팀은 어떻게 하는지 / ___에 대해 다른 리더 의견을 듣고 싶다' },
+    ] },
+];
+const FIELDS = TOPICS.flatMap(t => t.f.map(f => f.id));
+const REQ = TOPICS.flatMap(t => t.f.filter(f => f.req).map(f => f.id));
+const LABEL = {}; TOPICS.forEach(t => t.f.forEach(f => LABEL[f.id] = `${t.no}. ${f.l}`));
+
+const EVENT_DATE = '2026-12-30';   // 당일. 함께 보기 상단 타이머는 이 날에만 나온다(미리보기는 오늘을 당일로 봄)
+const SCHEDULE_END = '14:30';
+// [시작, 제목, 작은 글씨, 타이머 줄 문구] — 끝 시각은 다음 줄의 시작(마지막은 SCHEDULE_END)
+const SCHEDULE = [
+  ['11:30', '마마리마켓 도착', '4분 거리, 각자 이동', '도착 · 마마리마켓'],
+  ['11:35', '식사 — 아이스브레이킹, 근황, 한 해 동안 잘 된 것', '', '식사 · 아이스브레이킹, 근황, 한 해 동안 잘 된 것'],
+  ['12:30', '근처 카페로 이동', '', '카페 이동'],
+  ['12:40', '주제 1 — 한 해 동안 아쉬웠던 결정들', "'함께 보기'를 보며 1인 5분(우리 팀·전사) → 자유 토론 15분", '주제 1 · 한 해 동안 아쉬웠던 결정들'],
+  ['13:25', '주제 2 — 내년에는 같은 실수를 반복하지 않도록', '1인 3분 → 자유 토론 12분', '주제 2 · 내년에는 같은 실수를 반복하지 않도록'],
+  ['13:55', '주제 3 — 나누고 싶은 자유 주제', '써 온 주제 중 2~3개 골라 10분씩', '주제 3 · 나누고 싶은 자유 주제'],
+  ['14:25', '마무리', '', '마무리'],
+];
+const hm2min = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const SLOTS = SCHEDULE.map((r, i) => { const end = (SCHEDULE[i + 1] || [SCHEDULE_END])[0]; return { start: r[0], end, mins: hm2min(end) - hm2min(r[0]), title: r[1], sub: r[2], bar: r[3] || r[1] }; });
+
+/* ───────────── 상태 ───────────── */
+const S = {
+  route: 'home', state: null,
+  me: JSON.parse(sessionStorage.getItem('mg2_me') || 'null'), pin: sessionStorage.getItem('mg2_pin') || '', mine: null,
+  adminKey: sessionStorage.getItem('mg2_admin') || '', admin: null,
+  all: null, allLoading: false,
+  draft: JSON.parse(localStorage.getItem('mg2_draft') || '{}'),
+  view: localStorage.getItem('mg2_view') || 'topic', big: localStorage.getItem('mg2_big') === '1',
+};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let toastT; function toast(m, ms = 2600) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+const fmtTs = ts => { if (!ts) return ''; const d = new Date(ts); if (isNaN(d)) return String(ts); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const pubConfig = () => (S.state && S.state.config) || {};
+const loggedIn = () => !!(S.me && S.mine);
+
+/* ───────────── API ───────────── */
+async function api(action, body = {}) {
+  if (DEMO) return demoApi(action, body);
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), CONFIG.TIMEOUT_MS);
+  try {
+    const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify({ action, ...body }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal, redirect: 'follow' });
+    const j = await r.json();
+    if (j && j.ok === false) throw new Error(j.error || '오류');
+    return j;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.');
+    throw e;
+  } finally { clearTimeout(to); }
+}
+
+/* ───────────── 데모 API (localStorage) — build.py 가 DEMO-START~DEMO-END 를 배포판에서 제거 ───────────── */
+/* demo code removed by build.py */
+
+/* ───────────── 라우팅 ───────────── */
+const ROUTES = { '': 'home', home: 'home', pre: 'pre', all: 'all', admin: 'admin' };
+const NAV = [['home', '홈'], ['pre', '사전 설문'], ['all', '함께 보기']];
+function route() { const h = location.hash.replace(/^#\/?/, '').split('?')[0]; S.route = ROUTES[h] || 'home'; render(); window.scrollTo(0, 0); if (S.route === 'all') loadAll(); else refreshState(); }
+const lockKey = () => { const c = pubConfig(); return `${c.pre_open}|${c.released ? 1 : 0}|${c.pre_close_text || ''}`; };
+async function refreshState() { const before = lockKey(); await loadState(); if (lockKey() !== before && S.route !== 'all') render(); }
+window.addEventListener('hashchange', route);
+async function loadState() { try { S.state = await api('state'); } catch (e) { S.state = { error: e.message, config: {} }; } }
+async function loadAll() {
+  if (!(loggedIn() || S.adminKey) || S.allLoading) return;
+  S.allLoading = true; if (!S.all) render();
+  try { S.all = loggedIn() ? await api('load_all', { name: S.me.name, pin: S.pin }) : await api('load_all', { key: S.adminKey }); }
+  catch (e) { S.all = { error: e.message }; }
+  S.allLoading = false; if (S.route === 'all') render();
+}
+
+/* ───────────── 렌더 ───────────── */
+let cdTimer = 0;
+function render() {
+  $('#nav').innerHTML = NAV.map(([k, l]) => `<a href="#/${k}" class="${S.route === k ? 'on' : ''}">${l}</a>`).join('');
+  const fn = { home: vHome, pre: vPre, all: vAll, admin: vAdmin }[S.route];
+  $('#app').innerHTML = fn();
+  clearInterval(cdTimer); const cd = $('#cd'); if (cd) { const tick = () => drawCountdown(cd); tick(); cdTimer = setInterval(tick, 1000); }
+  drawTbar();
+  if (DEMO && !$('.badge-demo')) { const b = document.createElement('div'); b.className = 'badge-demo'; b.textContent = '미리보기 — 저장은 이 브라우저에만 · HR 비밀번호 demo'; document.body.appendChild(b); }
+}
+function drawCountdown(el) {
+  const t = Date.parse(el.dataset.at || ''); if (isNaN(t)) { el.textContent = RELEASE_TEXT; return; }
+  let s = Math.max(0, Math.floor((t - Date.now()) / 1000)); const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+  el.textContent = (d ? `${d}일 ` : '') + `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+/* ───────────── 당일 일정 타이머(함께 보기 상단, 작게) ───────────── */
+function slotNow() {
+  const now = (DEMO && DEMO_HOOKS.clock && DEMO_HOOKS.clock()) || new Date();
+  const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  if (!DEMO && ymd !== EVENT_DATE) return null;
+  const toM = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  const first = SLOTS[0], last = SLOTS[SLOTS.length - 1];
+  if (mins < toM(first.start)) return { pre: true, slot: first, left: toM(first.start) - mins };
+  if (mins >= toM(last.end)) return { done: true };
+  const slot = SLOTS.find(x => mins >= toM(x.start) && mins < toM(x.end));
+  return { slot, left: toM(slot.end) - mins, pct: (mins - toM(slot.start)) / (toM(slot.end) - toM(slot.start)) };
+}
+function drawTbar() {
+  const el = $('#tbar'); if (!el) return;
+  const show = S.route === 'all' && S.all && S.all.released && (loggedIn() || S.adminKey);
+  const st = show ? slotNow() : null;
+  if (!st || st.done) { el.hidden = true; return; }
+  const left = m => { m = Math.ceil(m); return m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m}분`; };
+  const label = b => { const i = b.indexOf(' · '); return i < 0 ? `<b>${esc(b)}</b>` : `<b>${esc(b.slice(0, i))}</b> ${esc(b.slice(i + 3))}`; };
+  el.hidden = false;
+  if (st.pre) { el.innerHTML = `<span class="tdot"></span><span class="tt">${st.slot.start} ${label(st.slot.bar)}</span><span class="tl">시작까지 <b>${left(st.left)}</b></span>`; return; }
+  const x = st.slot;
+  el.innerHTML = `<span class="tdot"></span><span class="tt">${label(x.bar)} <span class="muted">${x.start}~${x.end}</span></span><span class="tl"><b>${left(st.left)}</b> 남음</span><span class="bar"><i style="width:${(st.pct * 100).toFixed(1)}%"></i></span>`;
+}
+function statusPill(c) { return c.pre_open === '1' ? '<span class="pill ok">설문 받는 중</span>' : '<span class="pill">설문 마감</span>'; }
+function whoList(names) { return LEADERS.map(n => names.includes(n) ? `<b class="who-ok">${esc(n)}</b>` : `<span class="muted">${esc(n)}</span>`).join(' · '); }
+
+function vHome() {
+  const c = pubConfig(); const names = (S.state && S.state.counts && S.state.counts.names) || [];
+  return `
+  <section class="card hero"><div class="eyebrow">2026 런치 리더 밍글링 · ${DDAY} 11:30~14:30 · 마마리마켓 → 카페</div>
+    <h1>아쉬웠던 결정, 그리고 내년</h1>
+    <p>한 해를 마무리하는 맛있는 점심과 함께, 리더 분들과 세 가지 주제로 이야기를 나눕니다.<br>각 주제에 관해 이야기 나눌 내용을 미리 작성하고, 식사 자리에서 서로의 의견을 공유합니다.</p>
+    <div class="row" style="margin-top:12px"><a class="btn pri lg" href="#/pre">사전 설문 쓰기</a><a class="btn lg" href="#/all">함께 보기</a>${statusPill(c)}${c.released ? '<span class="pill ok">함께 보기 열림</span>' : `<span class="pill">함께 보기는 ${RELEASE_TEXT}</span>`}</div>
+    ${S.state && S.state.error ? `<div class="note warn" style="margin-top:10px">서버 연결 안 됨: ${esc(S.state.error)}</div>` : ''}
+  </section>
+  <section class="card"><h2>세 가지 주제</h2>
+    ${TOPICS.filter(t => !t.warm).map(t => `<div class="topic" style="margin:14px 0"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="no">${t.no}</span><div><b>${esc(t.title)}</b><div class="small muted">${esc(t.sub)}${t.desc ? ' — ' + esc(t.desc) : ''}</div></div></div></div>`).join('')}
+    <div class="small muted" style="margin-top:12px">+ 식사 자리에서는 아이스브레이킹으로 '한 해 동안 잘 된 것' 하나씩 — 사전 설문에 같이 적습니다.</div>
+  </section>
+  <section class="card"><h2>유의사항</h2>
+    <ol class="flow">
+      <li><b>사전 설문</b> - ${esc(c.pre_close_text || '')} 까지 작성합니다. (기한 엄수)</li>
+      <li><b>함께 보기</b> - ${RELEASE_TEXT} 공개됩니다.
+        <ol class="flow"><li>식사를 하며 '함께 보기' 탭을 휴대폰으로 보고, 이야기를 나눕니다.</li></ol></li>
+    </ol>
+  </section>
+  <section class="card"><h2>당일 일정</h2><table class="sch"><tbody>${SLOTS.map(s => `<tr><td>${s.start}~${s.end} <span class="small">(${s.mins}분)</span></td><td>${esc(s.title)}${s.sub ? `<div class="small muted">${esc(s.sub)}</div>` : ''}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card tight"><b>제출 현황</b> <span class="pill ${names.length === LEADERS.length ? 'ok' : ''}">${names.length}/${LEADERS.length}</span> <span class="small">${whoList(names)}</span></section>`;
+}
+
+function loginCard(title, desc) {
+  return `
+  <section class="card">
+    <div class="eyebrow">리더 확인</div><h2>${esc(title)}</h2>
+    <p class="muted small">${esc(desc)} PIN은 처음 입력한 4자리가 등록됩니다. 잊으면 HR에게 초기화를 요청하세요.</p>
+    <div class="grid c2" style="margin-top:8px">
+      <div><label class="f">이름</label><select id="lgName">${['<option value="">선택</option>'].concat(LEADERS.map(n => `<option ${S.me && S.me.name === n ? 'selected' : ''}>${n}</option>`)).join('')}</select></div>
+      <div><label class="f">PIN 4자리</label><input type="password" id="lgPin" inputmode="numeric" maxlength="4" placeholder="숫자 4개"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn pri" data-act="login">들어가기</button>${DEMO ? '<span class="xs muted">미리보기: 아무 PIN 4자리</span>' : ''}</div>
+  </section>`;
+}
+function field(f, val, dis) {
+  const v = val == null ? '' : val;
+  return `<label class="f">${esc(f.l)}${f.req ? '<span class="req">*</span>' : ''}${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ''}</label><textarea data-f="${f.id}" placeholder="${esc(f.ph || '')}" ${dis ? 'disabled' : ''}>${esc(v)}</textarea>`;
+}
+
+function vPre() {
+  if (!loggedIn()) return loginCard('사전 설문', '이름을 고르고 PIN 4자리를 넣으면 본인 글만 보입니다.');
+  const c = pubConfig();   // 항상 최신 state 기준(로그인 때 받은 config 는 오래될 수 있음)
+  const saved = S.mine.pre; const data = Object.assign({}, saved || {}, S.draft[S.me.name] || {});
+  const locked = c.pre_open !== '1' || !!c.released;
+  const why = c.released ? '함께 보기가 열려 이제 글을 고칠 수 없습니다.' : '사전 설문이 마감되었습니다.';
+  return `
+  <section class="card tight"><div class="row between"><div><b>${esc(S.me.name)}</b>님 ${saved ? `<span class="pill ok">제출 ${fmtTs(saved.ts)}</span>` : '<span class="pill warn">아직 제출 전</span>'}${!locked && S.draft[S.me.name] ? ' <span class="xs muted">임시 저장 있음(이 브라우저)</span>' : ''}</div><button class="btn sm ghost" data-act="logout">다른 이름으로</button></div></section>
+  ${locked ? `<div class="note warn" style="margin-bottom:12px">${why}</div>` : `<div class="note blue" style="margin-bottom:12px">마감 <b>${esc(c.pre_close_text || '')}</b>. 저장한 뒤에도 그때까지는 고칠 수 있습니다. 다른 리더의 글은 <b>${RELEASE_TEXT}</b>에 '함께 보기'에서 서로 봅니다.</div>`}
+  <form id="preForm" onsubmit="return false">
+  ${TOPICS.map(t => `<section class="card"><div class="topic"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="no">${t.no}</span><div><h2 style="margin:0">${esc(t.title)}</h2><div class="small muted">${esc(t.sub)}${t.desc ? ' — ' + esc(t.desc) : ''}</div></div></div></div>${t.f.map(f => field(f, data[f.id], locked)).join('')}</section>`).join('')}
+  </form>
+  ${locked ? '' : `<div class="row"><button class="btn pri lg" data-act="save-pre">저장 (제출)</button><button class="btn" data-act="check-pre">빠진 칸 확인</button><span class="xs muted">저장 전에는 이 브라우저에만 임시 저장됩니다.</span></div>`}`;
+}
+
+function vAll() {
+  if (!(loggedIn() || S.adminKey)) return loginCard('함께 보기', `${RELEASE_TEXT}부터 리더 여섯의 글을 한 화면에서 봅니다.`);
+  const a = S.all;
+  const head = `<section class="card tight"><div class="row between"><div><b>함께 보기</b> <span class="small muted">${loggedIn() ? esc(S.me.name) + '님' : 'HR'}</span></div><div class="row"><button class="btn sm ghost" data-act="reload-all">새로고침</button>${loggedIn() ? '<button class="btn sm ghost" data-act="logout">다른 이름으로</button>' : ''}</div></div></section>`;
+  if (!a) return head + '<section class="card"><p class="muted">불러오는 중…</p></section>';
+  if (a.error) return head + `<section class="card"><div class="note warn">${esc(a.error)}</div></section>`;
+  const names = a.names || [];
+  if (!a.released) {
+    return head + `<section class="card hero" style="text-align:center"><div class="eyebrow">${DDAY} 10:30에 열립니다</div><div class="countdown" id="cd" data-at="${esc((a.config || {}).release_at || '')}">—</div>
+      <p class="small">제출 <span class="pill ${names.length === LEADERS.length ? 'ok' : ''}">${names.length}/${LEADERS.length}</span> ${whoList(names)}</p>
+      ${loggedIn() ? '<p><a class="btn" href="#/pre">내 글 보기 · 고치기</a></p>' : '<p class="small muted">HR은 HR 관리에서 지금 열 수 있습니다.</p>'}</section>`;
+  }
+  const rows = {}; (a.pre || []).forEach(r => rows[r.name] = r);
+  const tools = `<section class="card tight"><div class="row between"><div class="seg"><button class="${S.view === 'topic' ? 'on' : ''}" data-act="view" data-v="topic">주제별</button><button class="${S.view === 'leader' ? 'on' : ''}" data-act="view" data-v="leader">리더별</button></div><div class="row"><span class="small muted">제출 ${names.length}/${LEADERS.length}</span><button class="btn sm ghost" data-act="big">${S.big ? '글자 보통' : '글자 크게'}</button></div></div></section>`;
+  const card = (n, html) => { const r = rows[n]; return `<div class="acard ${r ? '' : 'empty'}"><div class="nm"><span>${esc(n)}${r && r._demo ? ' <span class="pill warn">예시</span>' : ''}</span><span class="xs muted">${r ? fmtTs(r.ts) : '아직 없음'}</span></div>${html}</div>`; };
+  const ans = (r, k) => r && String(r[k] || '').trim() ? `<div class="ans">${esc(r[k])}</div>` : '<div class="ans muted">—</div>';
+  let body;
+  if (S.view === 'topic') {
+    body = TOPICS.map(t => `<section class="card"><div class="topic"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="no">${t.no}</span><div><h2 style="margin:0">${esc(t.title)}</h2><div class="small muted">${esc(t.sub)}</div></div></div></div>${t.f.map(f => `${t.f.length > 1 ? `<h3>${esc(f.l)}</h3>` : ''}<div class="cards">${LEADERS.map(n => card(n, ans(rows[n], f.id))).join('')}</div>`).join('')}</section>`).join('');
+  } else {
+    body = `<div class="cards one">${LEADERS.map(n => card(n, TOPICS.map(t => t.f.map(f => `<div class="small muted" style="margin-top:8px"><b>${t.no}. ${esc(f.l)}</b></div>${ans(rows[n], f.id)}`).join('')).join(''))).join('')}</div>`;
+  }
+  return head + tools + `<div class="${S.big ? 'big' : ''}">${body}</div>`;
+}
+
+function keyCard(title) {
+  return `<section class="card"><div class="eyebrow">${esc(title)}</div><h2>비밀번호</h2><p class="muted small">HR 비밀번호(ADMIN_KEY)를 입력하세요.${DEMO ? ' 미리보기에서는 <b>demo</b>.' : ''}</p>
+  <div class="row"><input type="password" id="adminKey" placeholder="비밀번호" style="max-width:260px"><button class="btn pri" data-act="admin-login">들어가기</button></div></section>`;
+}
+function vAdmin() {
+  if (!S.adminKey || !S.admin) return keyCard('HR 관리');
+  const d = S.admin.data || {}; const c = d.config || {}; const pre = d.pre || {}; const pins = d.pins || [];
+  const relLabel = { auto: `자동 — ${RELEASE_TEXT}`, open: '지금 열기(수동)', closed: '닫기(수동)' }[c.release_mode] || c.release_mode;
+  const len = (r, k) => r && r[k] ? String(r[k]).length + '자' : '<span class="muted">—</span>';
+  return `
+  <section class="card tight"><div class="row between"><div><b>HR 관리</b> ${c.released ? '<span class="pill ok">함께 보기 열림</span>' : '<span class="pill">함께 보기 닫힘</span>'} ${statusPill(c)}</div><div class="row"><button class="btn sm ghost" data-act="admin-refresh">새로고침</button><button class="btn sm ghost" data-act="admin-logout">로그아웃</button>${DEMO ? '<button class="btn sm ghost" data-act="demo-examples">예시 응답 넣기</button><button class="btn sm ghost" data-act="demo-reset">미리보기 자료 비우기</button>' : ''}</div></div></section>
+  <section class="card"><h2>열기 · 닫기</h2>
+    <div class="grid c2">
+      <div><label class="f">사전 설문 받기</label><div class="row"><button class="btn sm ${c.pre_open === '1' ? 'pri' : ''}" data-act="cfg" data-k="pre_open" data-v="1">받는 중</button><button class="btn sm ${c.pre_open !== '1' ? 'pri' : ''}" data-act="cfg" data-k="pre_open" data-v="0">마감</button></div>
+        <label class="f">마감 안내 문구 <span class="hint">홈·설문 화면에 보이는 글자. 잠그는 건 위 버튼.</span></label><div class="row"><input type="text" id="cfgClose" value="${esc(c.pre_close_text || '')}" style="max-width:260px"><button class="btn sm" data-act="cfg-close">저장</button></div></div>
+      <div><label class="f">함께 보기 <span class="hint">자동이면 ${RELEASE_TEXT}에 서버 시각으로 열림. 열리면 리더는 글을 못 고침.</span></label><div class="row"><button class="btn sm ${c.release_mode === 'auto' ? 'pri' : ''}" data-act="cfg" data-k="release_mode" data-v="auto">자동(10:30)</button><button class="btn sm ${c.release_mode === 'open' ? 'pri' : ''}" data-act="cfg" data-k="release_mode" data-v="open">지금 열기</button><button class="btn sm ${c.release_mode === 'closed' ? 'pri' : ''}" data-act="cfg" data-k="release_mode" data-v="closed">닫기</button></div><p class="small muted">지금: ${esc(relLabel)} → ${c.released ? '열림' : '닫힘'}</p></div>
+    </div></section>
+  <section class="card"><h2>응답 <span class="pill">${LEADERS.filter(n => pre[n]).length}/${LEADERS.length}</span> <button class="btn sm ghost" data-act="csv">CSV</button></h2>
+    <table><thead><tr><th>리더</th><th>제출</th><th>잘 된 것</th><th>1 팀</th><th>1 전사</th><th>2</th><th>3</th><th></th></tr></thead><tbody>
+    ${LEADERS.map(n => { const r = pre[n]; return `<tr class="${r ? '' : 'dim'}"><td><b>${esc(n)}</b>${r && r._demo ? ' <span class="pill warn">예시</span>' : ''}</td><td class="small">${r ? fmtTs(r.ts) : '아직'}</td><td class="small">${len(r, 't0')}</td><td class="small">${len(r, 't1_team')}</td><td class="small">${len(r, 't1_company')}</td><td class="small">${len(r, 't2')}</td><td class="small">${len(r, 't3')}</td><td class="small" style="white-space:nowrap"><button class="btn sm ghost" data-act="reset-pin" data-name="${esc(n)}" ${pins.includes(n) ? '' : 'disabled'}>PIN 초기화</button>${r ? ` <button class="btn sm ghost" data-act="del-pre" data-name="${esc(n)}">삭제</button>` : ''}</td></tr>`; }).join('')}
+    </tbody></table>
+    <details style="margin-top:10px"><summary>응답 내용 보기 (HR만 — 리더는 ${RELEASE_TEXT}부터 '함께 보기')</summary>
+      ${LEADERS.filter(n => pre[n]).map(n => `<div class="acard" style="margin:8px 0"><div class="nm"><span>${esc(n)}</span><span class="xs muted">${fmtTs(pre[n].ts)}</span></div>${TOPICS.map(t => t.f.map(f => `<div class="small muted" style="margin-top:6px"><b>${t.no}. ${esc(f.l)}</b></div><div class="ans">${esc(pre[n][f.id] || '—')}</div>`).join('')).join('')}</div>`).join('') || '<p class="muted small">아직 응답 없음</p>'}
+    </details>
+  </section>`;
+}
+
+/* ───────────── 도우미 ───────────── */
+function collect(sel) { const o = {}; document.querySelectorAll(`${sel} [data-f]`).forEach(el => o[el.dataset.f] = el.value.trim()); return o; }
+function missingPre() { const data = collect('#preForm'); return REQ.filter(id => !data[id]).map(id => LABEL[id]); }
+function saveDraft() { if (!S.me || !$('#preForm')) return; S.draft[S.me.name] = collect('#preForm'); localStorage.setItem('mg2_draft', JSON.stringify(S.draft)); }
+function downloadCsv() {
+  const d = S.admin && S.admin.data; if (!d) return;
+  const cols = ['name', 'ts'].concat(FIELDS); const rows = LEADERS.map(n => d.pre[n]).filter(Boolean);
+  const cell = v => { if (typeof v === 'number' && v > 1e12) v = new Date(v).toISOString(); v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const csv = '\uFEFF' + [cols.join(',')].concat(rows.map(r => cols.map(c => cell(r[c])).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `mingling2_pre_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+}
+
+/* ───────────── 이벤트 ───────────── */
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('#preForm [data-f]')) saveDraft(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  const t = e.target; if (!(t instanceof HTMLInputElement) && !(t instanceof HTMLSelectElement)) return;
+  const card = t.closest('section'); if (!card) return;
+  const btn = card.querySelector('button[data-act="login"], button[data-act="admin-login"]'); if (!btn) return;
+  e.preventDefault();
+  if (t instanceof HTMLSelectElement) { const pin = card.querySelector('input[type="password"]'); if (pin && !pin.value) { pin.focus(); return; } }
+  btn.click();
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const act = t.dataset.act;
+  try {
+    switch (act) {
+      case 'login': {
+        const name = $('#lgName').value, pin = $('#lgPin').value.trim();
+        if (!name) throw new Error('이름을 고르세요'); if (!/^\d{4}$/.test(pin)) throw new Error('PIN은 숫자 4자리');
+        const r = await api('load_mine', { name, pin });
+        S.me = { name }; S.pin = pin; S.mine = r; S.all = null;
+        sessionStorage.setItem('mg2_me', JSON.stringify(S.me)); sessionStorage.setItem('mg2_pin', pin);
+        toast(r.newPin ? `PIN이 등록됐습니다. ${name}님 환영합니다` : `${name}님 환영합니다`);
+        render(); if (S.route === 'all') loadAll(); break;
+      }
+      case 'logout': S.me = null; S.pin = ''; S.mine = null; S.all = null; sessionStorage.removeItem('mg2_me'); sessionStorage.removeItem('mg2_pin'); render(); break;
+      case 'check-pre': { const m = missingPre(); toast(m.length ? `빠진 칸 ${m.length}개: ${m.join(', ')}` : '빠진 칸이 없습니다. 저장하세요', 4000); break; }
+      case 'save-pre': {
+        const m = missingPre(); if (m.length) { toast(`빠진 칸 ${m.length}개: ${m.join(', ')}`, 4000); break; }
+        const r = await api('submit_pre', { name: S.me.name, pin: S.pin, data: collect('#preForm') });
+        S.mine = Object.assign({}, S.mine, { pre: r.pre }); if (S.state) S.state.config = r.config; delete S.draft[S.me.name]; localStorage.setItem('mg2_draft', JSON.stringify(S.draft));
+        await loadState(); render(); toast('저장했습니다. 마감 전까지는 다시 고칠 수 있습니다'); break;
+      }
+      case 'reload-all': S.all = null; render(); await loadAll(); break;
+      case 'view': S.view = t.dataset.v; localStorage.setItem('mg2_view', S.view); render(); break;
+      case 'big': S.big = !S.big; localStorage.setItem('mg2_big', S.big ? '1' : '0'); render(); break;
+      case 'admin-login': { const key = $('#adminKey').value.trim(); if (!key) throw new Error('비밀번호를 입력하세요'); const r = await api('admin_state', { key }); S.adminKey = key; S.admin = r; sessionStorage.setItem('mg2_admin', key); render(); break; }
+      case 'admin-logout': S.adminKey = ''; S.admin = null; S.all = null; sessionStorage.removeItem('mg2_admin'); render(); break;
+      case 'admin-refresh': S.admin = await api('admin_state', { key: S.adminKey }); await loadState(); render(); toast('새로고침'); break;
+      case 'cfg': { const r = await api('admin_config', { key: S.adminKey, patch: { [t.dataset.k]: t.dataset.v } }); S.admin.data.config = r.config; await loadState(); S.all = null; render(); toast('저장했습니다'); break; }
+      case 'cfg-close': { const r = await api('admin_config', { key: S.adminKey, patch: { pre_close_text: $('#cfgClose').value.trim() } }); S.admin.data.config = r.config; await loadState(); render(); toast('저장했습니다'); break; }
+      case 'reset-pin': if (!confirm(`${t.dataset.name}님의 PIN을 지웁니다. 다음에 넣는 4자리가 새 PIN이 됩니다.`)) break; await api('admin_reset_pin', { key: S.adminKey, name: t.dataset.name }); S.admin = await api('admin_state', { key: S.adminKey }); render(); toast('PIN을 초기화했습니다'); break;
+      case 'del-pre': if (!confirm(`${t.dataset.name}님의 응답을 지웁니다. 되돌릴 수 없습니다.`)) break; await api('admin_delete', { key: S.adminKey, name: t.dataset.name }); S.admin = await api('admin_state', { key: S.adminKey }); await loadState(); render(); toast('지웠습니다'); break;
+      case 'csv': downloadCsv(); break;
+      case 'demo-examples': { const r = await api('demo_examples', { key: S.adminKey }); S.admin = await api('admin_state', { key: S.adminKey }); await loadState(); S.all = null; render(); toast(`예시 ${r.n}건 넣음${r.skipped && r.skipped.length ? ` (실제 응답 있어 건너뜀: ${r.skipped.join(', ')})` : ''}`); break; }
+      case 'demo-reset': if (!confirm('미리보기 자료(이 브라우저)를 모두 비웁니다.')) break; await api('demo_reset', { key: S.adminKey }); sessionStorage.clear(); localStorage.removeItem('mg2_draft'); location.reload(); break;
+    }
+  } catch (err) { toast(err.message || String(err), 3500); }
+});
+
+/* ───────────── 시작 ───────────── */
+$('#themeBtn').addEventListener('click', e => { e.preventDefault(); const r = document.documentElement; const cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); r.dataset.theme = cur === 'dark' ? 'light' : 'dark'; localStorage.setItem('mg2_theme', r.dataset.theme); });
+if (localStorage.getItem('mg2_theme')) document.documentElement.dataset.theme = localStorage.getItem('mg2_theme');
+(async function init() {
+  setInterval(drawTbar, 15000);   // 상단 타이머는 15초마다 갱신
+  await loadState();
+  if (S.me && S.pin) { try { S.mine = await api('load_mine', { name: S.me.name, pin: S.pin }); } catch (e) { S.me = null; S.pin = ''; } }
+  if (S.adminKey) { try { S.admin = await api('admin_state', { key: S.adminKey }); } catch (e) { S.adminKey = ''; } }
+  route();
+})();
+</script>
+</body>
+</html>
