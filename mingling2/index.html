@@ -270,7 +270,7 @@ function drawTbar() {
   const x = st.slot;
   el.innerHTML = `<span class="tdot"></span><span class="tt">${label(x.bar)} <span class="muted">${x.start}~${x.end}</span></span><span class="tl"><b>${left(st.left)}</b> 남음</span><span class="bar"><i style="width:${(st.pct * 100).toFixed(1)}%"></i></span>`;
 }
-function statusPill(c) { return c.pre_open === '1' ? '<span class="pill ok">설문 받는 중</span>' : '<span class="pill">설문 마감</span>'; }
+function statusPill(c) { if (!S.state) return '<span class="pill">불러오는 중…</span>'; return c.pre_open === '1' ? '<span class="pill ok">설문 받는 중</span>' : '<span class="pill">설문 마감</span>'; }
 function whoList(names) { return LEADERS.map(n => names.includes(n) ? `<b class="who-ok">${esc(n)}</b>` : `<span class="muted">${esc(n)}</span>`).join(' · '); }
 
 function vHome() {
@@ -294,7 +294,7 @@ function vHome() {
     </ol>
   </section>
   <section class="card"><h2>당일 일정</h2><table class="sch"><tbody>${SLOTS.map(s => `<tr><td>${s.start}~${s.end} <span class="small">(${s.mins}분)</span></td><td>${esc(s.title)}${s.sub ? `<div class="small muted">${esc(s.sub)}</div>` : ''}</td></tr>`).join('')}</tbody></table></section>
-  <section class="card tight"><b>제출 현황</b> <span class="pill ${names.length === LEADERS.length ? 'ok' : ''}">${names.length}/${LEADERS.length}</span> <span class="small">${whoList(names)}</span></section>`;
+  <section class="card tight"><b>제출 현황</b> <span class="pill ${names.length === LEADERS.length ? 'ok' : ''}">${S.state ? names.length : '…'}/${LEADERS.length}</span> <span class="small">${whoList(names)}</span></section>`;
 }
 
 function loginCard(title, desc) {
@@ -448,6 +448,10 @@ $('#themeBtn').addEventListener('click', e => { e.preventDefault(); const r = do
 if (localStorage.getItem('mg2_theme')) document.documentElement.dataset.theme = localStorage.getItem('mg2_theme');
 (async function init() {
   setInterval(drawTbar, 15000);   // 상단 타이머는 15초마다 갱신
+  // 서버 응답(2~3초)을 기다리는 동안 빈 화면이 보이지 않게 먼저 그린다
+  S.route = ROUTES[location.hash.replace(/^#\/?/, '').split('?')[0]] || 'home';
+  if ((S.me && S.pin) || S.adminKey) { $('#nav').innerHTML = NAV.map(([k, l]) => `<a href="#/${k}" class="${S.route === k ? 'on' : ''}">${l}</a>`).join(''); $('#app').innerHTML = '<section class="card"><p class="muted">불러오는 중…</p></section>'; }
+  else render();
   await loadState();
   if (S.me && S.pin) { try { S.mine = await api('load_mine', { name: S.me.name, pin: S.pin }); } catch (e) { S.me = null; S.pin = ''; } }
   if (S.adminKey) { try { S.admin = await api('admin_state', { key: S.adminKey }); } catch (e) { S.adminKey = ''; } }
