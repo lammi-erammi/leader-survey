@@ -99,6 +99,12 @@ tr.dim td{color:var(--muted)}
 .acard.empty{opacity:.55}
 .ans{white-space:pre-wrap;font-size:15px}
 .big .ans{font-size:18px;line-height:1.6}
+.qblk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);margin-top:10px}
+.qblk .nm{font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.qblk .qrep{border-top:1px dashed var(--line2);margin-top:8px;padding-top:4px}
+.qblk textarea{min-height:88px;background:var(--card)}
+.qblk .oth{border-left:3px solid var(--line2);padding:4px 10px;margin:6px 0;font-size:14px;white-space:pre-wrap}
+.qblk .oth b{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
 .countdown{font-size:44px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0}
 .foot{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
 .foot a{color:var(--muted)}
@@ -112,12 +118,12 @@ details[open] summary{margin-bottom:6px}
 .hero h1{font-size:32px}
 ol.flow{padding-left:20px;margin:6px 0}
 ol.flow li{margin:4px 0}
-@media (max-width:600px){.tbar .tt .muted{display:none}.hero h1{font-size:26px}h1{font-size:24px}.countdown{font-size:34px}.top nav a{padding:5px 7px;font-size:13px}}
+@media (max-width:600px){.brand .yr{display:none}.tbar .tt .muted{display:none}.hero h1{font-size:26px}h1{font-size:24px}.countdown{font-size:34px}.top nav a{padding:5px 7px;font-size:13px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="#/"><span class="dot"></span><span>2026 런치 리더 밍글링</span></a>
+  <a class="brand" href="#/"><span class="dot"></span><span><span class="yr">2026 런치 </span>리더 밍글링</span></a>
   <nav id="nav"></nav>
 </div><div class="tbar" id="tbar" hidden></div></header>
 <main class="wrap" id="app"></main>
@@ -164,6 +170,20 @@ const TOPICS = [
 const FIELDS = TOPICS.flatMap(t => t.f.map(f => f.id));
 const REQ = TOPICS.flatMap(t => t.f.filter(f => f.req).map(f => f.id));
 const LABEL = {}; TOPICS.forEach(t => t.f.forEach(f => LABEL[f.id] = `${t.no}. ${f.l}`));
+// 설문조사(12/30 뒤) — 현장에서 못 나눈 두 주제에, 다른 리더의 글마다 글로 답한다. 사전 설문 글은 그대로 두고 replies 에만 쌓인다.
+const SURVEY = [
+  { field: 't1_company', no: '1', title: '한 해 동안 아쉬웠던 전사의 결정', sub: "각 리더가 쓴 '전사의 결정'에 내 생각을 답합니다.", ph: '예) 저도 비슷하게 느꼈다 / 저는 다르게 봤는데 ___ / 내년에는 ___ 하면 좋겠다' },
+  { field: 't3', no: '3', title: '다른 리더들과 나누고 싶은 자유 주제', sub: '각 리더가 나누고 싶어 한 주제에 답합니다.', ph: '예) 우리 팀은 ___ 하고 있다 / 저는 ___ 라고 생각한다' },
+];
+const REPLY_FIELDS = SURVEY.map(q => q.field);
+// 이번 행사 설문 — 설문조사 탭 맨 아래. HR만 본다(리더에게는 안 보임).
+const FEEDBACK = { title: '이번 행사 설문', sub: 'HR만 봅니다.', f: [
+  { id: 'good', l: '좋았던 점', ph: '예) 평소에 못 듣던 다른 팀 이야기 / 미리 써 와서 이야기가 빨랐다' },
+  { id: 'improve', l: '개선이 필요한 점', ph: '예) 시간 배분, 장소, 주제, 사전 설문 방식 등' },
+  { id: 'etc', l: '기타 HR에 전하고 싶은 의견', ph: '예) 다음 모임에서 다뤘으면 하는 것, 요청, 제안' },
+] };
+const FB_COLS = FEEDBACK.f.map(f => f.id);
+const FB_LABEL = { good: '좋았던 점', improve: '개선이 필요한 점', etc: 'HR 의견' };
 
 const EVENT_DATE = '2026-12-30';   // 당일. 함께 보기 상단 타이머는 이 날에만 나온다(미리보기는 오늘을 당일로 봄)
 const SCHEDULE_END = '14:30';
@@ -186,6 +206,7 @@ const S = {
   me: JSON.parse(sessionStorage.getItem('mg2_me') || 'null'), pin: sessionStorage.getItem('mg2_pin') || '', mine: null,
   adminKey: sessionStorage.getItem('mg2_admin') || '', admin: null,
   all: null, allLoading: false,
+  survey: null, surveyLoading: false, rdraft: JSON.parse(localStorage.getItem('mg2_rdraft') || '{}'),
   draft: JSON.parse(localStorage.getItem('mg2_draft') || '{}'),
   view: localStorage.getItem('mg2_view') || 'topic', big: localStorage.getItem('mg2_big') === '1',
 };
@@ -215,9 +236,9 @@ async function api(action, body = {}) {
 /* demo code removed by build.py */
 
 /* ───────────── 라우팅 ───────────── */
-const ROUTES = { '': 'home', home: 'home', pre: 'pre', all: 'all', admin: 'admin' };
-const NAV = [['home', '홈'], ['pre', '사전 설문'], ['all', '함께 보기']];
-function route() { const h = location.hash.replace(/^#\/?/, '').split('?')[0]; S.route = ROUTES[h] || 'home'; render(); window.scrollTo(0, 0); if (S.route === 'all') loadAll(); else refreshState(); }
+const ROUTES = { '': 'home', home: 'home', pre: 'pre', all: 'all', survey: 'survey', admin: 'admin' };
+const NAV = [['home', '홈'], ['pre', '사전 설문'], ['all', '함께 보기'], ['survey', '설문조사']];
+function route() { const h = location.hash.replace(/^#\/?/, '').split('?')[0]; S.route = ROUTES[h] || 'home'; render(); window.scrollTo(0, 0); if (S.route === 'all') loadAll(); else if (S.route === 'survey') loadSurvey(); else refreshState(); }
 const lockKey = () => { const c = pubConfig(); return `${c.pre_open}|${c.released ? 1 : 0}|${c.pre_close_text || ''}`; };
 async function refreshState() { const before = lockKey(); await loadState(); if (lockKey() !== before && S.route !== 'all') render(); }
 window.addEventListener('hashchange', route);
@@ -229,12 +250,19 @@ async function loadAll() {
   catch (e) { S.all = { error: e.message }; }
   S.allLoading = false; if (S.route === 'all') render();
 }
+async function loadSurvey() {
+  if (!loggedIn() || S.surveyLoading) return;
+  S.surveyLoading = true; if (!S.survey) render();
+  try { S.survey = await api('load_survey', { name: S.me.name, pin: S.pin }); if (S.state && S.survey.config) S.state.config = S.survey.config; }
+  catch (e) { S.survey = { error: e.message }; }
+  S.surveyLoading = false; if (S.route === 'survey') render();
+}
 
 /* ───────────── 렌더 ───────────── */
 let cdTimer = 0;
 function render() {
   $('#nav').innerHTML = NAV.map(([k, l]) => `<a href="#/${k}" class="${S.route === k ? 'on' : ''}">${l}</a>`).join('');
-  const fn = { home: vHome, pre: vPre, all: vAll, admin: vAdmin }[S.route];
+  const fn = { home: vHome, pre: vPre, all: vAll, survey: vSurvey, admin: vAdmin }[S.route];
   $('#app').innerHTML = fn();
   clearInterval(cdTimer); const cd = $('#cd'); if (cd) { const tick = () => drawCountdown(cd); tick(); cdTimer = setInterval(tick, 1000); }
   drawTbar();
@@ -270,17 +298,22 @@ function drawTbar() {
   const x = st.slot;
   el.innerHTML = `<span class="tdot"></span><span class="tt">${label(x.bar)} <span class="muted">${x.start}~${x.end}</span></span><span class="tl"><b>${left(st.left)}</b> 남음</span><span class="bar"><i style="width:${(st.pct * 100).toFixed(1)}%"></i></span>`;
 }
-function statusPill(c) { if (!S.state) return '<span class="pill">불러오는 중…</span>'; return c.pre_open === '1' ? '<span class="pill ok">설문 받는 중</span>' : '<span class="pill">설문 마감</span>'; }
+function statusPill(c) { if (!S.state) return '<span class="pill">불러오는 중…</span>'; return c.pre_open === '1' ? '<span class="pill ok">사전 설문 받는 중</span>' : '<span class="pill">사전 설문 마감</span>'; }
+function surveyPill(c) { if (!S.state) return ''; return c.survey_open === '1' ? '<span class="pill ok">설문조사 받는 중</span>' : '<span class="pill">설문조사 마감</span>'; }
 function whoList(names) { return LEADERS.map(n => names.includes(n) ? `<b class="who-ok">${esc(n)}</b>` : `<span class="muted">${esc(n)}</span>`).join(' · '); }
 
 function vHome() {
-  const c = pubConfig(); const names = (S.state && S.state.counts && S.state.counts.names) || [];
+  const c = pubConfig(); const names = (S.state && S.state.counts && S.state.counts.names) || []; const rn = (S.state && S.state.counts && S.state.counts.reply_names) || [];
   return `
   <section class="card hero"><div class="eyebrow">2026 런치 리더 밍글링 · ${DDAY} 11:30~14:30 · 마마리마켓 → 카페</div>
     <h1>아쉬웠던 결정, 그리고 내년</h1>
     <p>한 해를 마무리하는 맛있는 점심과 함께, 리더 분들과 세 가지 주제로 이야기를 나눕니다.<br>각 주제에 관해 이야기 나눌 내용을 미리 작성하고, 식사 자리에서 서로의 의견을 공유합니다.</p>
-    <div class="row" style="margin-top:12px"><a class="btn pri lg" href="#/pre">사전 설문 쓰기</a><a class="btn lg" href="#/all">함께 보기</a>${statusPill(c)}${c.released ? '<span class="pill ok">함께 보기 열림</span>' : `<span class="pill">함께 보기는 ${RELEASE_TEXT}</span>`}</div>
+    <div class="row" style="margin-top:12px"><a class="btn pri lg" href="#/survey">설문조사 답하기</a><a class="btn lg" href="#/all">함께 보기</a><a class="btn lg" href="#/pre">사전 설문</a>${surveyPill(c)}${statusPill(c)}${c.released ? '<span class="pill ok">함께 보기 열림</span>' : `<span class="pill">함께 보기는 ${RELEASE_TEXT}</span>`}</div>
     ${S.state && S.state.error ? `<div class="note warn" style="margin-top:10px">서버 연결 안 됨: ${esc(S.state.error)}</div>` : ''}
+  </section>
+  <section class="card"><h2>설문조사</h2>
+    <p class="small muted">현장에서 나누지 못한 '전사의 결정'과 '자유 주제'에 글로 답합니다. 각 리더의 글마다 내 답변을 적습니다.${c.survey_close_text ? ` 마감 <b>${esc(c.survey_close_text)}</b>.` : ''}</p>
+    <div class="row"><b>답변 현황</b> <span class="pill ${rn.length === LEADERS.length ? 'ok' : ''}">${S.state ? rn.length : '…'}/${LEADERS.length}</span> <span class="small">${whoList(rn)}</span></div>
   </section>
   <section class="card"><h2>세 가지 주제</h2>
     ${TOPICS.filter(t => !t.warm).map(t => `<div class="topic" style="margin:14px 0"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="no">${t.no}</span><div><b>${esc(t.title)}</b><div class="small muted">${esc(t.sub)}${t.desc ? ' — ' + esc(t.desc) : ''}</div></div></div></div>`).join('')}
@@ -354,13 +387,50 @@ function vAll() {
   return head + tools + `<div class="${S.big ? 'big' : ''}">${body}</div>`;
 }
 
+function vSurvey() {
+  if (!loggedIn()) return loginCard('설문조사', '이름을 고르고 PIN 4자리를 넣으면 답변을 쓸 수 있습니다.');
+  const v = S.survey;
+  const head = `<section class="card tight"><div class="row between"><div><b>설문조사</b> <span class="small muted">${esc(S.me.name)}님</span></div><div class="row"><button class="btn sm ghost" data-act="reload-survey">새로고침</button><button class="btn sm ghost" data-act="logout">다른 이름으로</button></div></div></section>`;
+  if (!v) return head + '<section class="card"><p class="muted">불러오는 중…</p></section>';
+  if (v.error) return head + `<section class="card"><div class="note warn">${esc(v.error)}</div></section>`;
+  if (!v.released) return head + '<section class="card"><div class="note warn">함께 보기가 열린 뒤에 답할 수 있습니다.</div></section>';
+  const c = v.config || pubConfig(); const locked = c.survey_open !== '1';
+  const items = (v.items || []).filter(r => r.name !== S.me.name); const own = (v.items || []).find(r => r.name === S.me.name);
+  const mine = {}; (v.mine || []).forEach(r => mine[`${r.target}|${r.field}`] = r);
+  const draft = S.rdraft[S.me.name] || {};
+  const all = {}; (v.all || []).forEach(r => { const k = `${r.target}|${r.field}`; (all[k] = all[k] || []).push(r); });
+  const total = SURVEY.reduce((n, q) => n + items.filter(r => String(r[q.field] || '').trim()).length, 0);
+  const done = (v.mine || []).length;
+  const qblock = (q, r) => {
+    const k = `${r.name}|${q.field}`; const my = mine[k]; const val = draft[k] != null ? draft[k] : (my ? my.text : '');
+    const others = (all[k] || []).filter(x => x.name !== S.me.name);
+    return `<div class="qblk"><div class="nm"><span>${esc(r.name)}${r._demo ? ' <span class="pill warn">예시</span>' : ''}</span><span class="xs muted">${my ? '답변 ' + fmtTs(my.ts) : ''}</span></div><div class="ans">${esc(r[q.field])}</div>
+      ${others.length ? `<div class="qrep"><div class="xs muted" style="margin-top:4px">다른 리더의 답변</div>${others.map(x => `<div class="oth"><b>${esc(x.name)}</b>${esc(x.text)}</div>`).join('')}</div>` : ''}
+      <div class="qrep"><label class="f" style="margin-top:4px">내 답변</label><textarea data-r="${esc(k)}" placeholder="${esc(q.ph)}" ${locked ? 'disabled' : ''}>${esc(val)}</textarea></div></div>`;
+  };
+  // '답변 서로 보기'가 켜져 있으면 내 글에 달린 답변을 각 주제 맨 위에 보여 준다(읽기만)
+  const ownBlock = q => { if (c.replies_open !== '1' || !own || !String(own[q.field] || '').trim()) return ''; const rs = all[`${own.name}|${q.field}`] || []; return `<div class="qblk" style="border-color:color-mix(in srgb,var(--acc) 40%,transparent)"><div class="nm"><span>내 글</span><span class="xs muted">답변 ${rs.length}</span></div><div class="ans">${esc(own[q.field])}</div>${rs.length ? `<div class="qrep">${rs.map(x => `<div class="oth"><b>${esc(x.name)}</b>${esc(x.text)}</div>`).join('')}</div>` : '<div class="xs muted" style="margin-top:6px">아직 답변 없음</div>'}</div>`; };
+  const sections = SURVEY.map(q => { const rs = items.filter(r => String(r[q.field] || '').trim()); return `<section class="card"><div class="topic"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="no">${q.no}</span><div><h2 style="margin:0">${esc(q.title)}</h2><div class="small muted">${esc(q.sub)}</div></div></div></div>${ownBlock(q)}${rs.length ? rs.map(r => qblock(q, r)).join('') : '<p class="muted small" style="margin-top:10px">답할 글이 없습니다.</p>'}</section>`; }).join('');
+  // 맨 아래: 이번 행사 설문(좋았던 점 · 개선점 · HR 의견, 서술형). 같은 저장 버튼으로 함께 저장된다
+  const fb = v.feedback || {}; const fval = k => draft[`fb:${k}`] != null ? draft[`fb:${k}`] : (fb[k] == null ? '' : String(fb[k]));
+  const fbCard = `<section class="card"><div class="topic"><h2 style="margin:0">${esc(FEEDBACK.title)}</h2><div class="small muted">${esc(FEEDBACK.sub)}</div></div>
+    ${FEEDBACK.f.map(f => `<label class="f">${esc(f.l)}</label><textarea data-fb="${f.id}" placeholder="${esc(f.ph || '')}" ${locked ? 'disabled' : ''}>${esc(fval(f.id))}</textarea>`).join('')}
+  </section>`;
+  return head + `
+  <section class="card tight"><div class="row between"><div>내 답변 <span class="pill ${total && done >= total ? 'ok' : ''}">${done}/${total}</span> ${v.feedback ? '<span class="pill ok">행사 설문 작성함</span>' : '<span class="pill">행사 설문 아직</span>'}${!locked && S.rdraft[S.me.name] ? ' <span class="xs muted">임시 저장 있음(이 브라우저)</span>' : ''}</div><div class="small muted">답변한 리더 ${(v.reply_names || []).length}/${LEADERS.length}</div></div></section>
+  ${locked ? '<div class="note warn" style="margin-bottom:12px">설문조사가 마감되었습니다.</div>' : `<div class="note blue" style="margin-bottom:12px">현장에서 나누지 못한 두 주제에 글로 답합니다. 각 글 아래 '내 답변'에 적고 저장하세요.${c.survey_close_text ? ` 마감 <b>${esc(c.survey_close_text)}</b>.` : ''} 저장한 뒤에도 고칠 수 있습니다.</div>`}
+  <form id="rForm" onsubmit="return false">${sections}${fbCard}</form>
+  ${locked ? '' : '<div class="row"><button class="btn pri lg" data-act="save-replies">저장 (제출)</button><button class="btn" data-act="check-replies">빈 칸 확인</button><span class="xs muted">저장 전에는 이 브라우저에만 임시 저장됩니다.</span></div>'}`;
+}
+
 function keyCard(title) {
   return `<section class="card"><div class="eyebrow">${esc(title)}</div><h2>비밀번호</h2><p class="muted small">HR 비밀번호(ADMIN_KEY)를 입력하세요.${DEMO ? ' 미리보기에서는 <b>demo</b>.' : ''}</p>
   <div class="row"><input type="password" id="adminKey" placeholder="비밀번호" style="max-width:260px"><button class="btn pri" data-act="admin-login">들어가기</button></div></section>`;
 }
 function vAdmin() {
   if (!S.adminKey || !S.admin) return keyCard('HR 관리');
-  const d = S.admin.data || {}; const c = d.config || {}; const pre = d.pre || {}; const pins = d.pins || [];
+  const d = S.admin.data || {}; const c = d.config || {}; const pre = d.pre || {}; const pins = d.pins || []; const replies = d.replies || []; const rn = LEADERS.filter(n => replies.some(r => r.name === n));
+  const fbRows = (d.feedback || []).filter(r => LEADERS.includes(r.name));
   const relLabel = { auto: `자동 — ${RELEASE_TEXT}`, open: '지금 열기(수동)', closed: '닫기(수동)' }[c.release_mode] || c.release_mode;
   const len = (r, k) => r && r[k] ? String(r[k]).length + '자' : '<span class="muted">—</span>';
   return `
@@ -371,7 +441,26 @@ function vAdmin() {
         <label class="f">마감 안내 문구 <span class="hint">홈·설문 화면에 보이는 글자. 잠그는 건 위 버튼.</span></label><div class="row"><input type="text" id="cfgClose" value="${esc(c.pre_close_text || '')}" style="max-width:260px"><button class="btn sm" data-act="cfg-close">저장</button></div></div>
       <div><label class="f">함께 보기 <span class="hint">자동이면 ${RELEASE_TEXT}에 서버 시각으로 열림. 열리면 리더는 글을 못 고침.</span></label><div class="row"><button class="btn sm ${c.release_mode === 'auto' ? 'pri' : ''}" data-act="cfg" data-k="release_mode" data-v="auto">자동(10:30)</button><button class="btn sm ${c.release_mode === 'open' ? 'pri' : ''}" data-act="cfg" data-k="release_mode" data-v="open">지금 열기</button><button class="btn sm ${c.release_mode === 'closed' ? 'pri' : ''}" data-act="cfg" data-k="release_mode" data-v="closed">닫기</button></div><p class="small muted">지금: ${esc(relLabel)} → ${c.released ? '열림' : '닫힘'}</p></div>
     </div></section>
-  <section class="card"><h2>응답 <span class="pill">${LEADERS.filter(n => pre[n]).length}/${LEADERS.length}</span> <button class="btn sm ghost" data-act="csv">CSV</button></h2>
+  <section class="card"><h2>설문조사 <span class="small muted" style="font-weight:400">전사의 결정 · 자유 주제에 글로 답하기</span></h2>
+    <div class="grid c2">
+      <div><label class="f">답변 받기</label><div class="row"><button class="btn sm ${c.survey_open === '1' ? 'pri' : ''}" data-act="cfg" data-k="survey_open" data-v="1">받는 중</button><button class="btn sm ${c.survey_open !== '1' ? 'pri' : ''}" data-act="cfg" data-k="survey_open" data-v="0">마감</button></div>
+        <label class="f">마감 안내 문구 <span class="hint">홈·설문조사 화면에 보이는 글자. 비우면 안 보임. 잠그는 건 위 버튼.</span></label><div class="row"><input type="text" id="cfgSClose" value="${esc(c.survey_close_text || '')}" placeholder="예) 1/7 (수) 18:00" style="max-width:260px"><button class="btn sm" data-act="cfg-sclose">저장</button></div></div>
+      <div><label class="f">답변 서로 보기 <span class="hint">켜면 리더도 설문조사 화면에서 다른 리더의 답변을 봅니다. 기본은 HR만.</span></label><div class="row"><button class="btn sm ${c.replies_open !== '1' ? 'pri' : ''}" data-act="cfg" data-k="replies_open" data-v="0">HR만</button><button class="btn sm ${c.replies_open === '1' ? 'pri' : ''}" data-act="cfg" data-k="replies_open" data-v="1">리더도 봄</button></div></div>
+    </div></section>
+  <section class="card"><h2>설문조사 답변 <span class="pill">${rn.length}/${LEADERS.length}</span> <button class="btn sm ghost" data-act="csv-replies">CSV</button></h2>
+    <table><thead><tr><th>리더</th><th>답변 수</th><th>마지막 저장</th><th></th></tr></thead><tbody>
+    ${LEADERS.map(n => { const rs = replies.filter(r => r.name === n); const last = rs.reduce((m, r) => Math.max(m, +r.ts || 0), 0); return `<tr class="${rs.length ? '' : 'dim'}"><td><b>${esc(n)}</b></td><td class="small">${rs.length || '<span class="muted">—</span>'}</td><td class="small">${last ? fmtTs(last) : '아직'}</td><td class="small">${rs.length ? `<button class="btn sm ghost" data-act="del-replies" data-name="${esc(n)}">답변 삭제</button>` : ''}</td></tr>`; }).join('')}
+    </tbody></table>
+    <details style="margin-top:10px"><summary>답변 내용 보기 (질문별)</summary>
+      ${replies.length ? SURVEY.map(q => `<h3>${q.no}. ${esc(q.title)}</h3>` + LEADERS.filter(n => pre[n] && String(pre[n][q.field] || '').trim()).map(n => { const rs = replies.filter(r => r.target === n && r.field === q.field); return `<div class="qblk"><div class="nm"><span>${esc(n)}의 글</span><span class="xs muted">답변 ${rs.length}</span></div><div class="ans">${esc(pre[n][q.field])}</div>${rs.length ? `<div class="qrep">${rs.map(r => `<div class="oth"><b>${esc(r.name)} · ${fmtTs(r.ts)}</b>${esc(r.text)}</div>`).join('')}</div>` : ''}</div>`; }).join('')).join('') : '<p class="muted small">아직 답변 없음</p>'}
+    </details>
+  </section>
+  <section class="card"><h2>행사 설문 <span class="pill">${fbRows.length}/${LEADERS.length}</span> <button class="btn sm ghost" data-act="csv-feedback">CSV</button></h2>
+    <table><thead><tr><th>리더</th><th>좋았던 점</th><th>개선이 필요한 점</th><th>HR 의견</th><th>저장</th></tr></thead><tbody>
+    ${LEADERS.map(n => { const r = fbRows.find(x => x.name === n); const cell = k => r ? `<td class="small" style="white-space:pre-wrap">${esc(r[k] || '—')}</td>` : '<td class="small muted">—</td>'; return `<tr class="${r ? '' : 'dim'}"><td><b>${esc(n)}</b>${r && r._demo ? ' <span class="pill warn">예시</span>' : ''}</td>${FB_COLS.map(cell).join('')}<td class="small">${r ? fmtTs(r.ts) : '아직'}</td></tr>`; }).join('')}
+    </tbody></table>
+  </section>
+  <section class="card"><h2>사전 설문 응답 <span class="pill">${LEADERS.filter(n => pre[n]).length}/${LEADERS.length}</span> <button class="btn sm ghost" data-act="csv">CSV</button></h2>
     <table><thead><tr><th>리더</th><th>제출</th><th>잘 된 것</th><th>1 팀</th><th>1 전사</th><th>2</th><th>3</th><th></th></tr></thead><tbody>
     ${LEADERS.map(n => { const r = pre[n]; return `<tr class="${r ? '' : 'dim'}"><td><b>${esc(n)}</b>${r && r._demo ? ' <span class="pill warn">예시</span>' : ''}</td><td class="small">${r ? fmtTs(r.ts) : '아직'}</td><td class="small">${len(r, 't0')}</td><td class="small">${len(r, 't1_team')}</td><td class="small">${len(r, 't1_company')}</td><td class="small">${len(r, 't2')}</td><td class="small">${len(r, 't3')}</td><td class="small" style="white-space:nowrap"><button class="btn sm ghost" data-act="reset-pin" data-name="${esc(n)}" ${pins.includes(n) ? '' : 'disabled'}>PIN 초기화</button>${r ? ` <button class="btn sm ghost" data-act="del-pre" data-name="${esc(n)}">삭제</button>` : ''}</td></tr>`; }).join('')}
     </tbody></table>
@@ -385,16 +474,21 @@ function vAdmin() {
 function collect(sel) { const o = {}; document.querySelectorAll(`${sel} [data-f]`).forEach(el => o[el.dataset.f] = el.value.trim()); return o; }
 function missingPre() { const data = collect('#preForm'); return REQ.filter(id => !data[id]).map(id => LABEL[id]); }
 function saveDraft() { if (!S.me || !$('#preForm')) return; S.draft[S.me.name] = collect('#preForm'); localStorage.setItem('mg2_draft', JSON.stringify(S.draft)); }
-function downloadCsv() {
+function collectReplies() { return [...document.querySelectorAll('#rForm [data-r]')].map(el => { const [target, field] = el.dataset.r.split('|'); return { target, field, text: el.value.trim() }; }); }
+function collectFeedback() { const o = {}; FB_COLS.forEach(k => o[k] = ''); document.querySelectorAll('#rForm [data-fb]').forEach(el => o[el.dataset.fb] = el.value.trim()); return o; }
+function missingReplies() { const fb = collectFeedback(); return collectReplies().filter(x => !x.text).map(x => `${x.target} ${(SURVEY.find(q => q.field === x.field) || {}).no}`).concat(FB_COLS.filter(k => !fb[k]).map(k => FB_LABEL[k])); }
+function saveRDraft() { if (!S.me || !$('#rForm')) return; const o = {}; document.querySelectorAll('#rForm [data-r]').forEach(el => o[el.dataset.r] = el.value); document.querySelectorAll('#rForm [data-fb]').forEach(el => o['fb:' + el.dataset.fb] = el.value); S.rdraft[S.me.name] = o; localStorage.setItem('mg2_rdraft', JSON.stringify(S.rdraft)); }
+function downloadCsv(kind) {
   const d = S.admin && S.admin.data; if (!d) return;
-  const cols = ['name', 'ts'].concat(FIELDS); const rows = LEADERS.map(n => d.pre[n]).filter(Boolean);
+  const cols = { replies: ['name', 'target', 'field', 'text', 'ts'], feedback: ['name', 'ts'].concat(FB_COLS) }[kind] || ['name', 'ts'].concat(FIELDS);
+  const rows = kind === 'replies' ? (d.replies || []) : kind === 'feedback' ? (d.feedback || []) : LEADERS.map(n => d.pre[n]).filter(Boolean);
   const cell = v => { if (typeof v === 'number' && v > 1e12) v = new Date(v).toISOString(); v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const csv = '\uFEFF' + [cols.join(',')].concat(rows.map(r => cols.map(c => cell(r[c])).join(','))).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `mingling2_pre_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `mingling2_${kind || 'pre'}_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 }
 
 /* ───────────── 이벤트 ───────────── */
-document.addEventListener('input', e => { if (e.target.matches && e.target.matches('#preForm [data-f]')) saveDraft(); });
+document.addEventListener('input', e => { if (!e.target.matches) return; if (e.target.matches('#preForm [data-f]')) saveDraft(); else if (e.target.matches('#rForm [data-r], #rForm [data-fb]')) saveRDraft(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing) return;
   const t = e.target; if (!(t instanceof HTMLInputElement) && !(t instanceof HTMLSelectElement)) return;
@@ -413,12 +507,12 @@ document.addEventListener('click', async e => {
         const name = $('#lgName').value, pin = $('#lgPin').value.trim();
         if (!name) throw new Error('이름을 고르세요'); if (!/^\d{4}$/.test(pin)) throw new Error('PIN은 숫자 4자리');
         const r = await api('load_mine', { name, pin });
-        S.me = { name }; S.pin = pin; S.mine = r; S.all = null;
+        S.me = { name }; S.pin = pin; S.mine = r; S.all = null; S.survey = null;
         sessionStorage.setItem('mg2_me', JSON.stringify(S.me)); sessionStorage.setItem('mg2_pin', pin);
         toast(r.newPin ? `PIN이 등록됐습니다. ${name}님 환영합니다` : `${name}님 환영합니다`);
-        render(); if (S.route === 'all') loadAll(); break;
+        render(); if (S.route === 'all') loadAll(); else if (S.route === 'survey') loadSurvey(); break;
       }
-      case 'logout': S.me = null; S.pin = ''; S.mine = null; S.all = null; sessionStorage.removeItem('mg2_me'); sessionStorage.removeItem('mg2_pin'); render(); break;
+      case 'logout': S.me = null; S.pin = ''; S.mine = null; S.all = null; S.survey = null; sessionStorage.removeItem('mg2_me'); sessionStorage.removeItem('mg2_pin'); render(); break;
       case 'check-pre': { const m = missingPre(); toast(m.length ? `빠진 칸 ${m.length}개: ${m.join(', ')}` : '빠진 칸이 없습니다. 저장하세요', 4000); break; }
       case 'save-pre': {
         const m = missingPre(); if (m.length) { toast(`빠진 칸 ${m.length}개: ${m.join(', ')}`, 4000); break; }
@@ -427,18 +521,29 @@ document.addEventListener('click', async e => {
         await loadState(); render(); toast('저장했습니다. 마감 전까지는 다시 고칠 수 있습니다'); break;
       }
       case 'reload-all': S.all = null; render(); await loadAll(); break;
+      case 'reload-survey': S.survey = null; render(); await loadSurvey(); break;
+      case 'check-replies': { const m = missingReplies(); toast(m.length ? `빈 칸 ${m.length}개: ${m.join(', ')}` : '빈 칸이 없습니다. 저장하세요', 4000); break; }
+      case 'save-replies': {
+        const r = await api('submit_replies', { name: S.me.name, pin: S.pin, replies: collectReplies(), feedback: collectFeedback() });
+        if (S.state) S.state.config = r.config; delete S.rdraft[S.me.name]; localStorage.setItem('mg2_rdraft', JSON.stringify(S.rdraft));
+        S.survey = null; render(); await loadSurvey(); toast(`저장했습니다 (답변 ${r.mine.length}개${r.feedback ? ' · 행사 설문' : ''}). 다시 고칠 수 있습니다`); break;
+      }
       case 'view': S.view = t.dataset.v; localStorage.setItem('mg2_view', S.view); render(); break;
       case 'big': S.big = !S.big; localStorage.setItem('mg2_big', S.big ? '1' : '0'); render(); break;
       case 'admin-login': { const key = $('#adminKey').value.trim(); if (!key) throw new Error('비밀번호를 입력하세요'); const r = await api('admin_state', { key }); S.adminKey = key; S.admin = r; sessionStorage.setItem('mg2_admin', key); render(); break; }
       case 'admin-logout': S.adminKey = ''; S.admin = null; S.all = null; sessionStorage.removeItem('mg2_admin'); render(); break;
       case 'admin-refresh': S.admin = await api('admin_state', { key: S.adminKey }); await loadState(); render(); toast('새로고침'); break;
-      case 'cfg': { const r = await api('admin_config', { key: S.adminKey, patch: { [t.dataset.k]: t.dataset.v } }); S.admin.data.config = r.config; await loadState(); S.all = null; render(); toast('저장했습니다'); break; }
+      case 'cfg': { const r = await api('admin_config', { key: S.adminKey, patch: { [t.dataset.k]: t.dataset.v } }); S.admin.data.config = r.config; await loadState(); S.all = null; S.survey = null; render(); toast('저장했습니다'); break; }
       case 'cfg-close': { const r = await api('admin_config', { key: S.adminKey, patch: { pre_close_text: $('#cfgClose').value.trim() } }); S.admin.data.config = r.config; await loadState(); render(); toast('저장했습니다'); break; }
+      case 'cfg-sclose': { const r = await api('admin_config', { key: S.adminKey, patch: { survey_close_text: $('#cfgSClose').value.trim() } }); S.admin.data.config = r.config; await loadState(); render(); toast('저장했습니다'); break; }
+      case 'del-replies': if (!confirm(`${t.dataset.name}님의 설문조사 답변과 행사 설문을 모두 지웁니다. 되돌릴 수 없습니다.`)) break; await api('admin_delete_replies', { key: S.adminKey, name: t.dataset.name }); S.admin = await api('admin_state', { key: S.adminKey }); await loadState(); render(); toast('지웠습니다'); break;
+      case 'csv-replies': downloadCsv('replies'); break;
+      case 'csv-feedback': downloadCsv('feedback'); break;
       case 'reset-pin': if (!confirm(`${t.dataset.name}님의 PIN을 지웁니다. 다음에 넣는 4자리가 새 PIN이 됩니다.`)) break; await api('admin_reset_pin', { key: S.adminKey, name: t.dataset.name }); S.admin = await api('admin_state', { key: S.adminKey }); render(); toast('PIN을 초기화했습니다'); break;
       case 'del-pre': if (!confirm(`${t.dataset.name}님의 응답을 지웁니다. 되돌릴 수 없습니다.`)) break; await api('admin_delete', { key: S.adminKey, name: t.dataset.name }); S.admin = await api('admin_state', { key: S.adminKey }); await loadState(); render(); toast('지웠습니다'); break;
       case 'csv': downloadCsv(); break;
       case 'demo-examples': { const r = await api('demo_examples', { key: S.adminKey }); S.admin = await api('admin_state', { key: S.adminKey }); await loadState(); S.all = null; render(); toast(`예시 ${r.n}건 넣음${r.skipped && r.skipped.length ? ` (실제 응답 있어 건너뜀: ${r.skipped.join(', ')})` : ''}`); break; }
-      case 'demo-reset': if (!confirm('미리보기 자료(이 브라우저)를 모두 비웁니다.')) break; await api('demo_reset', { key: S.adminKey }); sessionStorage.clear(); localStorage.removeItem('mg2_draft'); location.reload(); break;
+      case 'demo-reset': if (!confirm('미리보기 자료(이 브라우저)를 모두 비웁니다.')) break; await api('demo_reset', { key: S.adminKey }); sessionStorage.clear(); localStorage.removeItem('mg2_draft'); localStorage.removeItem('mg2_rdraft'); location.reload(); break;
     }
   } catch (err) { toast(err.message || String(err), 3500); }
 });
